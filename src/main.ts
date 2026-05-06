@@ -3,7 +3,7 @@ import { enableProdMode, provideZoneChangeDetection } from '@angular/core';
 
 import { environment } from './environments/environment';
 import { AppComponent } from './app/app.component';
-import { bootstrapApplication, provideClientHydration, withEventReplay } from '@angular/platform-browser';
+import { bootstrapApplication } from '@angular/platform-browser';
 import { appConfig } from "./app/app.config";
 
 if (environment.production) {
@@ -11,6 +11,5 @@ if (environment.production) {
 }
 
 
-bootstrapApplication(AppComponent, { ...appConfig, providers: [provideZoneChangeDetection(), ...appConfig.providers, provideClientHydration(withEventReplay())] })
+bootstrapApplication(AppComponent, { ...appConfig, providers: [provideZoneChangeDetection(), ...appConfig.providers] })
   .catch(err => console.error(err));
-

@@ -21,6 +21,7 @@ import {ReactiveFormsModule} from "@angular/forms";
 import {CoursesService} from "./services/courses.service";
 import {CourseResolver} from "./services/course.resolver";
 import {provideAnimations} from "@angular/platform-browser/animations";
+import {provideClientHydration, withEventReplay} from "@angular/platform-browser";
 import { provideHttpClient, withFetch, withInterceptorsFromDi } from "@angular/common/http";
 
 
@@ -30,6 +31,7 @@ export const appConfig: ApplicationConfig = {
     CoursesService,
     CourseResolver,
     provideAnimations(),
-    provideHttpClient(withInterceptorsFromDi(), withFetch())
+    provideHttpClient(withInterceptorsFromDi(), withFetch()),
+    provideClientHydration(withEventReplay())
   ]
 };
