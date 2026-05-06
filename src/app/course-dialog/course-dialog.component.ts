@@ -14,7 +14,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
     styleUrls: ['./course-dialog.component.css'],
     imports: [MatDialogTitle, MatDialogContent, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatOptionModule, MatDialogActions, MatButtonModule]
 })
-export class CourseDialogComponent implements OnInit {
+export class CourseDialogComponent {
 
     form: FormGroup;
     description:string;
@@ -27,7 +27,6 @@ export class CourseDialogComponent implements OnInit {
 
         this.description = description;
 
-
         this.form = fb.group({
             description: [description, Validators.required],
             category: [category, Validators.required],
@@ -35,11 +34,6 @@ export class CourseDialogComponent implements OnInit {
         });
 
     }
-
-    ngOnInit() {
-
-    }
-
 
     save() {
         this.dialogRef.close(this.form.value);
